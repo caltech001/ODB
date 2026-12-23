@@ -9,7 +9,7 @@ Bakery Reservation MVP: a mobile-first web app for reserving bread for in-store 
 - `design/screenshots/`: pictures of each screen
 - `design/source/`: source of the interactive preview, a Claude Design canvas. These files need the canvas to run, so they do not work when opened directly in a browser.
 
-Customer names, phone numbers (including the MoMo number) and prices in the design are samples. The pickup hours and separate stock at each pickup place are waiting for confirmation.
+Customer names, phone numbers (including the MoMo number) and prices in the design are samples. Separate stock at each pickup place and 24-hour pickup at Koko Junction are waiting for confirmation.
 
 | Storefront | Checkout | Order success | Staff: stock | Staff: orders |
 |---|---|---|---|---|

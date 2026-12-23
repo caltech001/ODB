@@ -245,16 +245,16 @@ const BREADS = [
 ].filter(Boolean));
 // Opening times are minutes after midnight.
 const PLACES = [
-  { id: 'gl', name: 'Golden-Lemon', near: 'Around Crystal Palace Hotel', hours: '6 AM to 10 PM', open: 360, close: 1320 },
+  { id: 'gl', name: 'Golden-Lemon', near: 'Around Crystal Palace Hotel', hours: '6 AM to 10 AM', open: 360, close: 600 },
   { id: 'kj', name: 'Koko Junction', near: 'Around Abeka Market', hours: 'Open any time', open: 0, close: 1440 }
 ];
 const place = (id) => PLACES.find((p) => p.id === id);
-// Sample "now" is Wed 23 Dec, 10:15 AM, so the last slot offered is within 24 hours of it.
+// Sample "now" is Wed 23 Dec, 7:15 AM, so the last slot offered is within 24 hours of it.
 const SLOTS = [
-  [645, 'In 30 mins', '10:45 AM'], [720, '12:00 PM'], [840, '2:00 PM'], [930, '3:30 PM'], [1020, '5:00 PM'], [1200, '8:00 PM'], [1380, '11:00 PM'],
-  [1740, '5:00 AM'], [1860, '7:00 AM'], [2040, '10:00 AM']
+  [465, 'In 30 mins', '7:45 AM'], [510, '8:30 AM'], [570, '9:30 AM'], [720, '12:00 PM'], [840, '2:00 PM'], [1020, '5:00 PM'], [1200, '8:00 PM'], [1380, '11:00 PM'],
+  [1740, '5:00 AM'], [1800, '6:00 AM'], [1860, '7:00 AM']
 ].map(([t, label, time]) => ({ t, label, when: (t < 1440 ? 'Today @ ' : 'Thu 24 Dec @ ') + (time || label) }));
-const slotsAt = (id) => SLOTS.filter((s) => s.t % 1440 >= place(id).open && s.t % 1440 <= place(id).close);
+const slotsAt = (id) => SLOTS.filter((s) => s.t % 1440 >= place(id).open && s.t % 1440 < place(id).close);
 const stockOf = (count) => ({ count, status: Object.fromEntries(Object.entries(count).map(([k, n]) => [k, n === null ? 'in' : auto(n)])) });
 const LOW = 3;
 const cedi = (n) => 'GH₵ ' + n.toFixed(2);
@@ -275,13 +275,13 @@ class Component extends DCLogic {
         gl: stockOf({ 'butter-loaf': 12, 'butter-rolls': 20, 'sugar-loaf': 0, 'sugar-rolls': 16, 'mix-loaf': 2, 'mix-rolls': 9, 'brown-loaf': 7, 'brown-rolls': 0, 'cocoa-rolls': 3, 'coconut-loaf': 5, 'coconut-rolls': null, 'yellow-rolls': 14 }),
         kj: stockOf({ 'butter-loaf': 6, 'butter-rolls': 3, 'sugar-loaf': 8, 'sugar-rolls': 0, 'mix-loaf': 5, 'mix-rolls': 4, 'brown-loaf': 1, 'brown-rolls': 6, 'cocoa-rolls': 10, 'coconut-loaf': 0, 'coconut-rolls': 7, 'yellow-rolls': null })
       },
-      name: 'Kwame Mensah', phone: '024 555 0142', slot: 930, pay: 'momo', momoRef: '', alert: '', formError: '',
+      name: 'Kwame Mensah', phone: '024 555 0142', slot: 570, pay: 'momo', momoRef: '', alert: '', formError: '',
       waOpen: false, tab: props.tab || 'stock', queue: 'active', hint: {}, asking: '', nextRef: 1043, doneRef: 'BK-1042',
       orders: [
-        order('gl', 'BK-1040', 'Ama Owusu', '020 555 0118', 645, { 'sugar-rolls': 2 }, 'cash', '', 'ready'),
-        order('gl', 'BK-1042', 'Kwame Mensah', '024 555 0142', 930, { 'butter-loaf': 2, 'cocoa-rolls': 1 }, 'momo', 'MP-55512', 'pending'),
+        order('gl', 'BK-1040', 'Ama Owusu', '020 555 0118', 465, { 'sugar-rolls': 2 }, 'cash', '', 'ready'),
+        order('gl', 'BK-1042', 'Kwame Mensah', '024 555 0142', 570, { 'butter-loaf': 2, 'cocoa-rolls': 1 }, 'momo', 'MP-55512', 'pending'),
         order('gl', 'BK-1041', 'Efua Sarpong', '027 555 0163', 1860, { 'brown-loaf': 1, 'coconut-rolls': 2 }, 'cash', '', 'pending'),
-        order('gl', 'BK-1038', 'Yaw Boateng', '055 555 0127', 645, { 'sugar-loaf': 1 }, 'cash', '', 'completed'),
+        order('gl', 'BK-1038', 'Yaw Boateng', '055 555 0127', 465, { 'sugar-loaf': 1 }, 'cash', '', 'completed'),
         order('kj', 'BK-1039', 'Esi Tetteh', '020 555 0175', 1380, { 'cocoa-rolls': 3, 'sugar-loaf': 1 }, 'cash', '', 'pending')
       ]
     };
