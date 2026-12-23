@@ -41,7 +41,7 @@ You need [Node.js](https://nodejs.org) 22 or newer and a free [Supabase](https:/
 - `design/screenshots/`: pictures of each screen
 - `design/source/`: source of the interactive preview, a Claude Design canvas. These files need the canvas to run, so they do not work when opened directly in a browser.
 
-Customer names, phone numbers and opening hours in the design are samples.
+Customer names, phone numbers (including the MoMo number) and prices in the design are samples. The pickup hours and separate stock at each pickup place are waiting for confirmation.
 
 | Storefront | Checkout | Order success | Staff: stock | Staff: orders |
 |---|---|---|---|---|
