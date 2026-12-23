@@ -10,7 +10,7 @@ You need [Node.js](https://nodejs.org) 22 or newer and a free [Supabase](https:/
 
 1. **Create the database.** In Supabase, open the SQL Editor. Paste and run these files from `supabase/`, one at a time and in this order:
    1. `schema.sql` creates the tables, order rules and permissions.
-   2. `seed.sql` adds sample breads.
+   2. `seed.sql` adds the breads. The names are real, but the prices and counts are samples.
    3. `test.sql` checks the rules. It should end with "All checks passed". It undoes its own test data.
 2. **Create the manager login.** In Supabase, go to Authentication > Users and add an email and password. Put that email in `manager.sql` and run it in the SQL Editor. It should return one row.
 3. **Connect the app.** Copy `.env.example` to `.env.local`. Fill in the project URL and publishable key, which are under Connect in your Supabase project. Never use the secret key here, and never commit `.env.local`.
@@ -21,7 +21,7 @@ You need [Node.js](https://nodejs.org) 22 or newer and a free [Supabase](https:/
    npm run dev
    ```
 
-   Open <http://localhost:3000>. You should see three green ticks and six breads.
+   Open <http://localhost:3000>. You should see three green ticks and 12 breads.
 
 ## What differs from the Database Schema document
 
@@ -30,7 +30,7 @@ You need [Node.js](https://nodejs.org) 22 or newer and a free [Supabase](https:/
 - The limit of 3 pending orders also holds when orders arrive at the same moment.
 - An unknown payment method returns `INVALID_PAYMENT_METHOD`. Names and MoMo references are limited to 100 characters.
 - Default access to the tables is removed before the documented permissions are granted, because some Supabase projects start with it open.
-- The sample data adds the two Specialty breads from the approved design.
+- The breads are the bakery's real list instead of the sample one. The prices and counts are still samples, and the Specialty category is empty for now.
 
 ## What is here
 
