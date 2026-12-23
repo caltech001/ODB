@@ -1,0 +1,64 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T14:55:00Z"
+ },
+ "title": "Bakery reservation mobile screens",
+ "launch": {
+  "view": "focused",
+  "file": "Main.dc.html"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "Clickable preview, starts at Storefront",
+   "is_interactive": true
+  },
+  "Checkout.dc.html": {
+   "x": 470,
+   "y": 56,
+   "w": 390,
+   "h": 844,
+   "title": "Checkout",
+   "is_interactive": true
+  },
+  "Success.dc.html": {
+   "x": 940,
+   "y": 56,
+   "w": 390,
+   "h": 844,
+   "title": "Order success",
+   "is_interactive": true
+  },
+  "StaffStock.dc.html": {
+   "x": 1410,
+   "y": 56,
+   "w": 390,
+   "h": 844,
+   "title": "Staff: stock",
+   "is_interactive": true
+  },
+  "StaffOrders.dc.html": {
+   "x": 1880,
+   "y": 56,
+   "w": 390,
+   "h": 844,
+   "title": "Staff: orders",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Checkout.dc.html",
+  "Success.dc.html",
+  "StaffStock.dc.html",
+  "StaffOrders.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
