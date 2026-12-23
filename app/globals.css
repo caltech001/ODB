@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Colours from the Design Brief */
+@theme inline {
+  --color-brand: #b45309;
+  --color-accent: #d97706;
+  --color-cream: #fdfbf7;
+  --color-charcoal: #1f2937;
+  --color-in-stock: #10b981;
+  --color-low-stock: #f59e0b;
+  --color-sold-out: #ef4444;
+  --font-sans: var(--font-nunito);
+}
